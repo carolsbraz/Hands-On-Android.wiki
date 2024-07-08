@@ -1,5 +1,5 @@
-## Descreva como vocês encontraram o arquivo que guarda a string "Enter your pattern"
 ### Natália Rufino
+## Descreva como vocês encontraram o arquivo que guarda a string "Enter your pattern"
 
 O arquivo foi encontrado pesquisando por "Enter your pattern” 
 
@@ -8,4 +8,3 @@ O arquivo foi encontrado pesquisando por "Enter your pattern”
 Tag name → lock_settings_enter_pattern
 
 Pesquisando por lock_settings_enter_pattern no code search e verificando a tag "msgid"
-### Natália Rufino
