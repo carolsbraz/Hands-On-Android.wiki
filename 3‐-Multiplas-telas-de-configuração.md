@@ -8,7 +8,7 @@
 
 ## Máquina de estados
 
-![maquina-estados-android drawio (1)](https://github.com/carolsbraz/Hands-On-Android/assets/48094755/2dd1f45a-6ceb-4ba0-bbd6-7baa6d2af2e1)
+![maquina-estados-android drawio (2)](https://github.com/carolsbraz/Hands-On-Android/assets/48094755/a6ec3197-24fc-4537-a45e-6f7604487150)
 
 ## Responsáveis
 
