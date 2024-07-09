@@ -1,4 +1,4 @@
-
+### Método de desbloqueio.
 Buscamos por pattern na classe  ChooseLockGeneric.java
 para descobrir o método que o usuário seleciona o metodo de desbloqueio.
 ![Screenshot 2024-07-08 at 20-54-02 ChooseLockGeneric java - Android Code Search](https://github.com/carolsbraz/Hands-On-Android/assets/82911261/cb666208-cf6d-450c-9027-8d83fc50aa85)
@@ -9,7 +9,7 @@ apos isso ao clicarmos no switch case na opção pattern somos redirecionados pa
 ![Screenshot 2024-07-08 at 20-57-47 ScreenLockType java - Android Code Search](https://github.com/carolsbraz/Hands-On-Android/assets/82911261/690f5406-08aa-4fad-b265-3e7239256b6f)
 
 
-
+### Porucando método para iniciar a activity.
 após isso percebemos a string com o nome de unlock_set_pattern,que é o nome do dado para a activity
 
 após fazer uma pesquisa  por essa String no código chegamos a activity , 
