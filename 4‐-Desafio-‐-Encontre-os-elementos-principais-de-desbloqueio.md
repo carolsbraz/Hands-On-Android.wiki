@@ -12,15 +12,15 @@ Nesse listener, quando um novo padrão é detectado ele ele verifica primeiro se
 
 
 ```
-if (mUiStage == Stage.NeedToConfirm || mUiStage == Stage.ConfirmWrong) {
-   if (mChosenPattern == null) throw new IllegalStateException("null chosen pattern in stage 'need to confirm");
-   try (LockscreenCredential confirmPattern = LockscreenCredential.createPattern(pattern)) {
-       if (mChosenPattern.equals(confirmPattern)) {
-          updateStage(Stage.ChoiceConfirmed);
-       } else {
-          updateStage(Stage.ConfirmWrong);
-       }
-    }
+if (mUiStage == Stage.Introduction || mUiStage == Stage.ChoiceTooShort){
+   if (pattern.size() < LockPatternUtils.MIN_LOCK_PATTERN_SIZE) {
+       updateStage(Stage.ChoiceTooShort);
+   } else {
+       mChosenPattern = LockscreenCredential.createPattern(pattern);
+       updateStage(Stage.FirstChoiceValid);
+   }
+} else {
+   throw new IllegalStateException("Unexpected stage " + mUiStage + " when " + "entering the pattern.");
 }
 ```
 
