@@ -8,9 +8,24 @@ O listener é iniciado quando a view é criada, conforme mostra a imagem abaixo:
 
 ![Screenshot_20240712_185509](https://github.com/user-attachments/assets/de675fbf-005b-47f7-be28-7e10f54e9268)
 
-Nesse listener, quando um novo padrão é detectado ele ele verifica primeiro se atualmente o usuário está no estágio de "NeedToConfirm" ou o "ConfirmWrong", nesse caso ele está aguardando o usuário inserir o padrão novamente e verificar se é igual ao esperado (segunda seta), se sim ele vai pro estágio "ChoiceConfirmed", caso esteja incorreta vai pro estágio "ConfirmWrong". 
+Nesse listener, quando um novo padrão é detectado ele ele verifica primeiro se atualmente o usuário está no estágio de "NeedToConfirm" ou o "ConfirmWrong", nesse caso ele está aguardando o usuário inserir o padrão novamente e verificar se é igual ao esperado (segunda seta da próxima imagem), se sim ele vai pro estágio "ChoiceConfirmed", caso esteja incorreta vai pro estágio "ConfirmWrong". 
+
+
+```
+if (mUiStage == Stage.NeedToConfirm || mUiStage == Stage.ConfirmWrong) {
+   if (mChosenPattern == null) throw new IllegalStateException("null chosen pattern in stage 'need to confirm");
+   try (LockscreenCredential confirmPattern = LockscreenCredential.createPattern(pattern)) {
+       if (mChosenPattern.equals(confirmPattern)) {
+          updateStage(Stage.ChoiceConfirmed);
+       } else {
+          updateStage(Stage.ConfirmWrong);
+       }
+    }
+}
+```
 
 Caso o usuário esteja no estágio Ĩntrodution" ou "ChoiceTooShort", ele está colocando padrão pela primeira vez. Nesse caso, ele verifica de o tamanho do padrão (quantidade de bolinhas ligadas) é menor que o tamanho mínimo necessário, nesse caso ele ele vai pro estágio "ChoiceTooShort", nesse caso ele pede pra inserir um novo, caso seja suficiente ele vai criar e salvar o padrão e ir pra opção que indica que a primeira opção é válida, logo ele vai pro estágio de "NeedToConfirm".
+
 
 ```
 if (pattern.size() < LockPatternUtils.MIN_LOCK_PATTERN_SIZE) {
