@@ -23,8 +23,8 @@ Após isso ao procurar por Chose Lock rocurando o método que inicia a activity 
 ![Screenshot 2024-07-08 at 21-03-16 ChooseLockTypeDialogFragment java - Android Code Search](https://github.com/carolsbraz/Hands-On-Android/assets/82911261/a69ffd52-fecc-46f5-b8c8-151cbbdba265)
 
 ### Responsáveis 
-Miguel Pinheiro 
-Mathias Teixera
+* Miguel Pinheiro 
+* Mathias Teixera
 
 
 
